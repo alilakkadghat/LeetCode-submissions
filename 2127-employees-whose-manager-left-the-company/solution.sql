@@ -1,0 +1,7 @@
+# Write your MySQL query statement below
+SELECT employee_id from Employees
+where salary<30000
+And manager_id NOT in (
+    Select employee_id from Employees
+)
+order by employee_id;
