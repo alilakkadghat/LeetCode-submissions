@@ -1,0 +1,30 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+import queue
+class Solution:
+    def findBottomLeftValue(self, root: Optional[TreeNode]) -> int:
+        ans = []
+        if root is None:
+            return ans
+        q = queue.Queue()
+        q.put(root)
+        ans.append(root.val)
+
+        while q.qsize() > 0:
+            l = q.qsize()
+            level = []
+            for i in range(l):
+                front = q.get()
+                if front.left != None:
+                    q.put(front.left)
+                    level.append(front.left.val)
+                if front.right != None:
+                    q.put(front.right)
+                    level.append(front.right.val)
+            if len(level) > 0:
+                ans.append(level[0])
+        return ans[-1]
