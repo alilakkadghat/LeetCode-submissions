@@ -1,17 +1,14 @@
 class Solution:
-    def sortColors(self, arr: List[int]) -> None:
-        """
-        Do not return anything, modify nums in-place instead.
-        """
-        arr[:]= self.quick_sort(arr) # normal = will create a new arr in memory,thus will not work here becoz we need to store in the same memory the ans
-    def quick_sort(self,arr):
-        if len(arr) <= 1:
-            return arr
-
-        pivot = arr[len(arr) // 2]
-
-        left = [x for x in arr if x < pivot]
-        middle = [x for x in arr if x == pivot]
-        right = [x for x in arr if x > pivot]
-
-        return self.quick_sort(left) + middle + self.quick_sort(right)
+    def sortColors(self, nums: List[int]) -> None:
+        low = mid = 0
+        high = len(nums) - 1
+        while mid <= high:
+            if nums[mid] == 0:
+                nums[low], nums[mid] = nums[mid], nums[low]
+                low += 1
+                mid += 1
+            elif nums[mid] == 1:
+                mid += 1
+            else:
+                nums[mid], nums[high] = nums[high], nums[mid]
+                high -= 1
